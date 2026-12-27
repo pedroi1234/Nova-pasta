@@ -1,0 +1,19 @@
+{
+  "name": "contaflow",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c yellow,green \"npm run dev --workspace @contaflow/backend\" \"npm run dev --workspace @contaflow/frontend\"",
+    "build": "npm run build --workspace backend && npm run build --workspace frontend",
+    "typecheck": "npm run typecheck --workspace backend && npm run typecheck --workspace frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "supabase": "^3.8.0",
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,0 +1,113 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider          = "mysql"
+  url               = env("DATABASE_URL")
+  shadowDatabaseUrl = env("SHADOW_DATABASE_URL")
+}
+
+enum MemberRole {
+  OWNER
+  ACCOUNTANT
+  CLIENT
+}
+
+enum ReconciliationStatus {
+  PENDING
+  MATCHED
+  REVIEW
+}
+
+model Organization {
+  id        String       @id @default(cuid())
+  name      String
+  members   Membership[]
+  companies Company[]
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+}
+
+model User {
+  id        String       @id @default(cuid())
+  email     String       @unique
+  name      String
+  passwordHash String
+  memberships Membership[]
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+}
+
+model Membership {
+  id             String       @id @default(cuid())
+  role           MemberRole   @default(CLIENT)
+  userId         String
+  organizationId String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, organizationId])
+  @@index([organizationId])
+}
+
+model Company {
+  id             String        @id @default(cuid())
+  name           String
+  cnpj           String
+  organizationId String
+  organization   Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  bankConnections BankConnection[]
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@unique([organizationId, cnpj])
+  @@index([organizationId])
+}
+
+model BankConnection {
+  id            String        @id @default(cuid())
+  pluggyItemId  String        @unique
+  institution   String
+  status        String        @default("UPDATED")
+  companyId     String
+  company       Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  accounts      BankAccount[]
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([companyId])
+}
+
+model BankAccount {
+  id               String           @id @default(cuid())
+  pluggyAccountId  String           @unique
+  name             String
+  accountType      String?
+  balance          Decimal          @db.Decimal(18, 2)
+  connectionId     String
+  connection       BankConnection   @relation(fields: [connectionId], references: [id], onDelete: Cascade)
+  transactions     Transaction[]
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@index([connectionId])
+}
+
+model Transaction {
+  id              String               @id @default(cuid())
+  pluggyId        String               @unique
+  description     String
+  amount          Decimal              @db.Decimal(18, 2)
+  currency        String               @default("BRL")
+  date            DateTime
+  category        String?
+  status          ReconciliationStatus @default(PENDING)
+  accountId       String
+  account         BankAccount          @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  @@index([accountId, date])
+  @@index([status])
+}
