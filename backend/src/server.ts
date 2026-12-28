@@ -31,9 +31,9 @@ app.get('/api/health', (_request, response) => {
 app.get('/api/health/database', async (_request, response) => {
   try {
     await prisma.$queryRaw`SELECT 1`
-    response.json({ status: 'ok', provider: 'postgresql' })
+    response.json({ status: 'ok', provider: 'mysql' })
   } catch {
-    response.status(503).json({ status: 'unavailable', provider: 'postgresql' })
+    response.status(503).json({ status: 'unavailable', provider: 'mysql' })
   }
 })
 
