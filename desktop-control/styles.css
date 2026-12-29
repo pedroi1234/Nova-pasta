@@ -114,4 +114,15 @@ button.primary { border-color: #16834b; background: #16834b; color: #fff; }
 button.primary:hover:not(:disabled) { background: #126f3e; }
 .secondary-actions { display: flex; justify-content: space-between; margin-top: 10px; }
 button.text-button { min-height: 34px; padding: 0 4px; border: 0; color: #16834b; font-size: 12px; }
+.updates {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #edf1ee;
+}
+.updates p { margin: 0; color: #6d8075; font-size: 11px; line-height: 1.5; }
+.updates button { min-height: 34px; padding: 0 10px; font-size: 11px; }
 .note { margin: 14px 0 0; color: #7d8b82; font-size: 11px; line-height: 1.5; }

@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "concurrently -k -n api,web -c yellow,green \"npm run dev --workspace @contaflow/backend\" \"npm run dev --workspace @contaflow/frontend\"",
     "desktop": "electron .",
-    "desktop:package": "electron-builder --linux pacman",
+    "desktop:package": "npm run build && electron-builder --linux pacman",
     "build": "npm run build --workspace backend && npm run build --workspace frontend",
     "typecheck": "npm run typecheck --workspace backend && npm run typecheck --workspace frontend"
   },
@@ -39,6 +39,7 @@
         "to": "contaflow/backend",
         "filter": [
           "src/**/*",
+          "dist/**/*",
           "prisma/**/*",
           "package.json",
           "tsconfig.json"
@@ -56,6 +57,7 @@
         "to": "contaflow/frontend",
         "filter": [
           "src/**/*",
+          "dist/**/*",
           "index.html",
           "vite.config.ts",
           "tsconfig*.json",

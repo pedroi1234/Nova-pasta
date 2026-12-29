@@ -56,7 +56,7 @@ Abra <http://localhost:5173>. O Vite encaminha `/api` para `http://localhost:300
 
 ## Aplicativo desktop para CachyOS
 
-O controlador desktop inicia o serviço MySQL/MariaDB, a API e o frontend de desenvolvimento. O banco deve estar instalado e inicializado no sistema; o controlador pede autorização do sistema ao iniciar ou parar o serviço. Ele só para o banco se tiver sido quem o iniciou.
+Durante o desenvolvimento, o controlador inicia MySQL/MariaDB, a API e o Vite. No aplicativo empacotado, inicia o backend compilado e serve o frontend de produção pela API, sem depender do servidor Vite. O banco deve estar instalado e inicializado no sistema; o controlador pede autorização do sistema ao iniciar ou parar o serviço. Ele só para o banco se tiver sido quem o iniciou.
 
 Para abrir o controlador durante o desenvolvimento:
 
@@ -64,7 +64,7 @@ Para abrir o controlador durante o desenvolvimento:
 npm run desktop
 ```
 
-Para gerar o pacote Arch Linux (`.pacman`) para CachyOS:
+Para compilar e gerar o pacote Arch Linux (`.pacman`) para CachyOS:
 
 ```bash
 npm run desktop:package
@@ -72,6 +72,10 @@ sudo pacman -U ./release/contaflow-0.1.0.pacman
 ```
 
 O pacote fica em `release/`. Antes de ligar os serviços, use **Configurar banco de dados** para preencher `DATABASE_URL` no arquivo de configuração do aplicativo e crie os bancos indicados na seção Executar localmente. O teste Pluggy não está incluído nesta versão.
+
+O controlador acompanha alterações locais do frontend e backend durante o desenvolvimento. No aplicativo empacotado, ele verifica releases estáveis do GitHub ao abrir e diariamente; uma atualização requer confirmação, verifica o SHA-256 do pacote e solicita autorização do sistema para instalar. É necessário acesso à internet.
+
+Para publicar uma versão, atualize a versão raiz do projeto e envie uma tag igual a ela, por exemplo `v0.2.0`. O workflow `.github/workflows/release-desktop.yml` gera e publica o pacote `.pacman` e o checksum usados pelo atualizador.
 
 ## API local
 

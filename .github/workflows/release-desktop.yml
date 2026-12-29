@@ -1,0 +1,49 @@
+name: Desktop release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - name: Install build tools
+        run: pacman -Syu --noconfirm --needed git nodejs npm github-cli base-devel
+
+      - uses: actions/checkout@v4
+
+      - name: Validate release version
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          package_version="$(node -p 'require("./package.json").version')"
+          test "$GITHUB_REF_NAME" = "v$package_version"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build and package ContaFlow
+        run: npm run desktop:package
+
+      - name: Create package checksum
+        run: |
+          package_file="$(find release -maxdepth 1 -type f -name 'contaflow-*.pacman' -print -quit)"
+          test -n "$package_file"
+          package_name="$(basename "$package_file")"
+          (cd release && sha256sum "$package_name" > "$package_name.sha256")
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          package_file="$(find release -maxdepth 1 -type f -name 'contaflow-*.pacman' -print -quit)"
+          gh release create "$GITHUB_REF_NAME" \
+            "$package_file" \
+            "$package_file.sha256" \
+            --title "ContaFlow $GITHUB_REF_NAME" \
+            --generate-notes
