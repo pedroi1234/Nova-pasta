@@ -14,7 +14,7 @@ jobs:
     container: archlinux:latest
     steps:
       - name: Install build tools
-        run: pacman -Syu --noconfirm --needed git nodejs npm github-cli base-devel
+        run: pacman -Syu --noconfirm --needed git nodejs npm github-cli base-devel libxcrypt-compat
 
       - uses: actions/checkout@v4
 

@@ -1,7 +1,7 @@
 {
   "name": "contaflow",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Aplicativo local para gerenciamento de serviços do ContaFlow",
   "homepage": "https://github.com/pedroi1234/Nova-pasta",
   "workspaces": [
