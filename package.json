@@ -1,7 +1,7 @@
 {
   "name": "contaflow",
   "private": true,
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Aplicativo local para gerenciamento de serviços do ContaFlow",
   "homepage": "https://github.com/pedroi1234/Nova-pasta",
   "workspaces": [
@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "concurrently -k -n api,web -c yellow,green \"npm run dev --workspace @contaflow/backend\" \"npm run dev --workspace @contaflow/frontend\"",
     "desktop": "electron .",
-    "desktop:package": "npm run build && electron-builder --linux pacman",
+    "desktop:package": "npm run build && electron-builder --linux pacman --publish never",
     "build": "npm run build --workspace backend && npm run build --workspace frontend",
     "typecheck": "npm run typecheck --workspace backend && npm run typecheck --workspace frontend"
   },
