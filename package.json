@@ -1,7 +1,7 @@
 {
   "name": "contaflow",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Aplicativo local para gerenciamento de serviços do ContaFlow",
   "homepage": "https://github.com/pedroi1234/Nova-pasta",
   "workspaces": [
@@ -86,6 +86,11 @@
     }
   },
   "allowScripts": {
-    "electron@35.7.5": true
+    "electron@35.7.5": true,
+    "@prisma/client@6.12.0": true,
+    "@prisma/engines@6.12.0": true,
+    "prisma@6.12.0": true,
+    "esbuild@0.28.2": true,
+    "esbuild@0.25.12": true
   }
 }
