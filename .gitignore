@@ -4,6 +4,7 @@ dist/
 .env.*.local
 frontend/dist/
 backend/dist/
+/release/
 *.tsbuildinfo
 .DS_Store
 senha.md

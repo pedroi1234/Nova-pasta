@@ -7,7 +7,9 @@ import { fileURLToPath } from 'node:url'
 import { createConnectToken, getAccounts, getTransactions } from './services/pluggy.js'
 import { prisma } from './services/database.js'
 
-dotenv.config({ path: resolve(dirname(fileURLToPath(import.meta.url)), '../../.env') })
+dotenv.config({
+  path: process.env.CONTAFLOW_ENV_PATH ?? resolve(dirname(fileURLToPath(import.meta.url)), '../../.env'),
+})
 
 const app = express()
 const port = Number(process.env.PORT ?? 3001)
@@ -126,5 +128,13 @@ app.get('/api/pluggy/accounts/:accountId/transactions', async (request, response
     response.status(502).json({ error: message })
   }
 })
+
+const frontendDist = process.env.CONTAFLOW_FRONTEND_DIST
+if (frontendDist) {
+  app.use(express.static(frontendDist))
+  app.get('*', (_request, response) => {
+    response.sendFile(resolve(frontendDist, 'index.html'))
+  })
+}
 
 app.listen(port, () => console.log(`ContaFlow API disponível em http://localhost:${port}`))

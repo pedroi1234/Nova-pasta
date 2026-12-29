@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContaFlow - Controle local</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="panel">
+      <header>
+        <div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div>
+          <p class="eyebrow">AMBIENTE LOCAL</p>
+          <h1>ContaFlow</h1>
+          <p class="subtitle">Controle dos serviços do seu computador</p>
+        </div>
+      </header>
+
+      <section class="services" aria-label="Status dos serviços">
+        <div class="service"><span class="dot" id="database-dot"></span><span>Banco MySQL / MariaDB</span><strong id="database-status">Desligado</strong></div>
+        <div class="service"><span class="dot" id="api-dot"></span><span>API (backend)</span><strong id="api-status">Desligada</strong></div>
+        <div class="service"><span class="dot" id="frontend-dot"></span><span>Site (frontend)</span><strong id="frontend-status">Desligado</strong></div>
+      </section>
+
+      <p class="message" id="message" role="status">Pronto para iniciar.</p>
+      <div class="actions">
+        <button class="primary" id="start">Ligar ContaFlow</button>
+        <button id="stop" disabled>Desligar</button>
+      </div>
+      <div class="secondary-actions">
+        <button class="text-button" id="open-site" disabled>Abrir site</button>
+        <button class="text-button" id="open-config">Configurar banco de dados</button>
+      </div>
+      <p class="note">O MySQL/MariaDB precisa estar instalado e inicializado. Pluggy poderá ser configurada depois.</p>
+    </main>
+    <script src="./renderer.js"></script>
+  </body>
+</html>

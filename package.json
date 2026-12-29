@@ -2,18 +2,88 @@
   "name": "contaflow",
   "private": true,
   "version": "0.1.0",
+  "description": "Aplicativo local para gerenciamento de serviços do ContaFlow",
+  "homepage": "https://github.com/pedroi1234/Nova-pasta",
   "workspaces": [
     "frontend",
     "backend"
   ],
   "scripts": {
     "dev": "concurrently -k -n api,web -c yellow,green \"npm run dev --workspace @contaflow/backend\" \"npm run dev --workspace @contaflow/frontend\"",
+    "desktop": "electron .",
+    "desktop:package": "electron-builder --linux pacman",
     "build": "npm run build --workspace backend && npm run build --workspace frontend",
     "typecheck": "npm run typecheck --workspace backend && npm run typecheck --workspace frontend"
   },
+  "main": "desktop-control/main.cjs",
   "devDependencies": {
     "concurrently": "^9.1.2",
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12",
     "supabase": "^3.8.0",
     "typescript": "^5.7.3"
+  },
+  "build": {
+    "appId": "app.contaflow.desktop",
+    "productName": "ContaFlow",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop-control/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "backend",
+        "to": "contaflow/backend",
+        "filter": [
+          "src/**/*",
+          "prisma/**/*",
+          "package.json",
+          "tsconfig.json"
+        ]
+      },
+      {
+        "from": "backend/node_modules",
+        "to": "contaflow/backend/node_modules",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "frontend",
+        "to": "contaflow/frontend",
+        "filter": [
+          "src/**/*",
+          "index.html",
+          "vite.config.ts",
+          "tsconfig*.json",
+          "package.json"
+        ]
+      },
+      {
+        "from": "node_modules",
+        "to": "contaflow/node_modules",
+        "filter": [
+          "**/*",
+          "!electron{,/**}",
+          "!electron-builder{,/**}",
+          "!@electron{,/**}",
+          "!@types{,/**}",
+          "!typescript{,/**}"
+        ]
+      }
+    ],
+    "linux": {
+      "target": [
+        "pacman"
+      ],
+      "category": "Office",
+      "maintainer": "ContaFlow"
+    }
+  },
+  "allowScripts": {
+    "electron@35.7.5": true
   }
 }

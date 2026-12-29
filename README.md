@@ -54,6 +54,25 @@ npm run dev
 
 Abra <http://localhost:5173>. O Vite encaminha `/api` para `http://localhost:3001`.
 
+## Aplicativo desktop para CachyOS
+
+O controlador desktop inicia o serviço MySQL/MariaDB, a API e o frontend de desenvolvimento. O banco deve estar instalado e inicializado no sistema; o controlador pede autorização do sistema ao iniciar ou parar o serviço. Ele só para o banco se tiver sido quem o iniciou.
+
+Para abrir o controlador durante o desenvolvimento:
+
+```bash
+npm run desktop
+```
+
+Para gerar o pacote Arch Linux (`.pacman`) para CachyOS:
+
+```bash
+npm run desktop:package
+sudo pacman -U ./release/contaflow-0.1.0.pacman
+```
+
+O pacote fica em `release/`. Antes de ligar os serviços, use **Configurar banco de dados** para preencher `DATABASE_URL` no arquivo de configuração do aplicativo e crie os bancos indicados na seção Executar localmente. O teste Pluggy não está incluído nesta versão.
+
 ## API local
 
 - `GET /api/health` — estado da API e modo Pluggy/demo.
